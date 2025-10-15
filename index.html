@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Pink & Black</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 20, 147, 0.3);
+        }
+
+        .subtitle {
+            color: #ff69b4;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .input-section {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #ff1493;
+            box-shadow: 0 8px 32px rgba(255, 20, 147, 0.3);
+            animation: fadeIn 0.6s ease 0.2s both;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #ff69b4;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #ff1493;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+            transform: translateY(-2px);
+        }
+
+        input[type="text"]::placeholder {
+            color: #ff69b4;
+            opacity: 0.6;
+        }
+
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: #fff;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.5);
+        }
+
+        .btn-add:active {
+            transform: translateY(-1px);
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(0, 0, 0, 0.6);
+            color: #ff69b4;
+            border: 2px solid #ff69b4;
+            padding: 10px 25px;
+            font-size: 14px;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: #fff;
+            border-color: #ff1493;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .tasks-section {
+            animation: fadeIn 0.6s ease 0.4s both;
+        }
+
+        .task-stats {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #ff69b4;
+            text-align: center;
+        }
+
+        .task-stats span {
+            color: #ff1493;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .task-item {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #ff69b4;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease;
+        }
+
+        .task-item:hover {
+            transform: translateX(10px);
+            border-color: #ff1493;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.3);
+        }
+
+        .task-item.completed {
+            opacity: 0.7;
+            border-color: #666;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #ff1493;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .btn-edit {
+            background: rgba(255, 105, 180, 0.2);
+            color: #ff69b4;
+            border: 1px solid #ff69b4;
+        }
+
+        .btn-edit:hover {
+            background: #ff69b4;
+            color: #000;
+        }
+
+        .btn-delete {
+            background: rgba(255, 20, 147, 0.2);
+            color: #ff1493;
+            border: 1px solid #ff1493;
+        }
+
+        .btn-delete:hover {
+            background: #ff1493;
+            color: #fff;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #ff69b4;
+            font-size: 1.2em;
+            opacity: 0.7;
+        }
+
+        .empty-state::before {
+            content: "📝";
+            display: block;
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .task-item {
+                flex-wrap: wrap;
+            }
+
+            .task-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ Task Manager ✨</h1>
+            <p class="subtitle">Kelola tugas Anda dengan gaya!</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Masukkan tugas baru..." />
+                <button class="btn-add" onclick="addTask()">➕ Tambah</button>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterTasks('all')">Semua</button>
+                <button class="filter-btn" onclick="filterTasks('active')">Aktif</button>
+                <button class="filter-btn" onclick="filterTasks('completed')">Selesai</button>
+            </div>
+        </div>
+
+        <div class="tasks-section">
+            <div class="task-stats">
+                Total Tugas: <span id="totalTasks">0</span> | 
+                Aktif: <span id="activeTasks">0</span> | 
+                Selesai: <span id="completedTasks">0</span>
+            </div>
+            <div class="tasks-list" id="tasksList"></div>
+        </div>
+    </div>
+
+    <script>
+        let tasks = [];
+        let currentFilter = 'all';
+        let editingId = null;
+
+        function loadTasks() {
+            const saved = window.tasks || [];
+            tasks = saved;
+            renderTasks();
+        }
+
+        function saveTasks() {
+            window.tasks = tasks;
+        }
+
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+
+            if (!text) {
+                alert('Silakan masukkan tugas!');
+                return;
+            }
+
+            if (editingId !== null) {
+                const task = tasks.find(t => t.id === editingId);
+                if (task) {
+                    task.text = text;
+                }
+                editingId = null;
+                document.querySelector('.btn-add').textContent = '➕ Tambah';
+            } else {
+                const newTask = {
+                    id: Date.now(),
+                    text: text,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                };
+                tasks.unshift(newTask);
+            }
+
+            input.value = '';
+            saveTasks();
+            renderTasks();
+        }
+
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                saveTasks();
+                renderTasks();
+            }
+        }
+
+        function editTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                document.getElementById('taskInput').value = task.text;
+                editingId = id;
+                document.querySelector('.btn-add').textContent = '✏️ Update';
+                document.getElementById('taskInput').focus();
+            }
+        }
+
+        function deleteTask(id) {
+            if (confirm('Yakin ingin menghapus tugas ini?')) {
+                tasks = tasks.filter(t => t.id !== id);
+                saveTasks();
+                renderTasks();
+            }
+        }
+
+        function filterTasks(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const tasksList = document.getElementById('tasksList');
+            let filteredTasks = tasks;
+
+            if (currentFilter === 'active') {
+                filteredTasks = tasks.filter(t => !t.completed);
+            } else if (currentFilter === 'completed') {
+                filteredTasks = tasks.filter(t => t.completed);
+            }
+
+            if (filteredTasks.length === 0) {
+                tasksList.innerHTML = '<div class="empty-state">Tidak ada tugas</div>';
+            } else {
+                tasksList.innerHTML = filteredTasks.map(task => `
+                    <div class="task-item ${task.completed ? 'completed' : ''}">
+                        <input type="checkbox" class="checkbox" 
+                               ${task.completed ? 'checked' : ''} 
+                               onchange="toggleTask(${task.id})">
+                        <div class="task-text">${task.text}</div>
+                        <div class="task-actions">
+                            <button class="btn-edit" onclick="editTask(${task.id})">✏️ Edit</button>
+                            <button class="btn-delete" onclick="deleteTask(${task.id})">🗑️ Hapus</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            updateStats();
+        }
+
+        function updateStats() {
+            const total = tasks.length;
+            const active = tasks.filter(t => !t.completed).length;
+            const completed = tasks.filter(t => t.completed).length;
+
+            document.getElementById('totalTasks').textContent = total;
+            document.getElementById('activeTasks').textContent = active;
+            document.getElementById('completedTasks').textContent = completed;
+        }
+
+        document.getElementById('taskInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        loadTasks();
+    </script>
+</body>
+</html>
